@@ -23,6 +23,10 @@ output "logpush_job_lookup_error_message" {
   description = "Map of error_message values across all logpush_job_lookup, keyed the same as var.logpush_job_lookup except keys with no error_message are omitted"
   value       = { for k, v in data.cloudflare_logpush_job.logpush_job_lookup : k => v.error_message if v.error_message != null && length(v.error_message) > 0 }
 }
+output "logpush_job_lookup_filter_attack_traffic" {
+  description = "Map of filter_attack_traffic values across all logpush_job_lookup, keyed the same as var.logpush_job_lookup except keys with no filter_attack_traffic are omitted"
+  value       = { for k, v in data.cloudflare_logpush_job.logpush_job_lookup : k => v.filter_attack_traffic if v.filter_attack_traffic != null }
+}
 output "logpush_job_lookup_frequency" {
   description = "Map of frequency values across all logpush_job_lookup, keyed the same as var.logpush_job_lookup except keys with no frequency are omitted"
   value       = { for k, v in data.cloudflare_logpush_job.logpush_job_lookup : k => v.frequency if v.frequency != null && length(v.frequency) > 0 }
